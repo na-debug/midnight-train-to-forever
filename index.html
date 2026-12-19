@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#100e18">
+<title>The Midnight Train to Forever</title>
+<script>
+// Personalize everything here. Add your meeting date and private joke.
+const CONFIG = {
+  title: 'The Midnight Train to Forever',
+  brand: 'Midnight Express',
+  subtitle: 'A little journey for two',
+  passenger: 'Xuan', companion: 'Naresh', destination: 'Forever',
+  seat: '1A', edition: 'Saturday #2', meetingDate: '[date we met]',
+  privateJoke: '[our private joke]',
+  ticketLabel: 'Passenger ticket', board: 'Board', next: 'Next stop',
+  stamp: 'Stamp it', question: 'Xuan, will you stay on this train with me forever?',
+  finale: 'Saturday #2. See you next Saturday. - Naresh',
+  stationLabel: 'Station', enRoute: 'En route', arrived: 'Arrived',
+  holdHint: 'Hold for 3 seconds', windowHint: 'Tap the window three times for a secret',
+  soundOn: 'Sound on', soundOff: 'Sound off', journey: 'Journey for two',
+  departure: 'Departure', passengerLabel: 'Passenger', destinationLabel: 'Destination',
+  travelling: 'Travelling with', seatLabel: 'Seat', editionLabel: 'Edition',
+  stations: [
+    { name: 'Someday Soon', promise: 'I promise you a home where you can be completely yourself, even on your messiest days.' },
+    { name: 'Everywhere', promise: "Every place on your wish list, I'm booking it one by one. I just need my favourite travel partner." },
+    { name: 'Bad Days', promise: "When the world is loud, I'll be your quiet place. When it rains, I'll be your umbrella." },
+    { name: 'Grey Hair', promise: 'I want to be the old man arguing with you about the thermostat, and still choosing you every time.' },
+    { name: 'Home', promise: "And wherever this train stops, if you're there, it's home." }
+  ],
+  media: { music: 'music.mp3', voice: 'voice.mp3', photos: ['photo1.jpg','photo2.jpg','photo3.jpg','photo4.jpg','photo5.jpg'] }
+};
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<style>
+:root{color-scheme:dark;--gold:#e9c488;--muted:#aa98a7;--ink:#211923;--cream:#f5e0b9;--line:rgba(232,188,124,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;overscroll-behavior:none}body{background:#100e18;color:var(--cream);font-family:Georgia,'Times New Roman',serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow-x:hidden}button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:2px solid #fff1ca;outline-offset:5px}button:disabled{cursor:default}body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,#35202a 0%,#17121e 48%,#0b0b13 100%);z-index:-2}
+.shell{max-width:1160px;margin:auto;padding:16px 18px 24px;position:relative}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:0 0 13px}.brand{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:17px;letter-spacing:.035em}.crest{width:35px;height:35px;flex:none;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 3px #17121b}.crest svg{width:23px;height:23px}.sound{border:1px solid var(--line);background:#211922;color:var(--gold);border-radius:30px;min-height:44px;padding:0 12px;font:11px system-ui,sans-serif;letter-spacing:.05em;display:flex;align-items:center;gap:7px}.sound svg{width:17px;height:17px}
+.heading{text-align:center;padding:22px 0 17px}.eyebrow,.micro{font:10px/1.4 system-ui,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:var(--gold)}.heading h1{font-weight:400;font-size:clamp(29px,6.8vw,67px);line-height:1.04;letter-spacing:-.045em;margin:7px 0;color:#f7dfb7;text-shadow:0 2px 25px #bc744e44}.heading p{font-size:14px;font-style:italic;color:#bda9a9;margin:5px 0 0}
+.carriage{position:relative;padding:12px 10px 13px;border:1px solid #76513b;border-radius:24px 24px 13px 13px;background:repeating-linear-gradient(90deg,#301c21 0px,#3e2525 3px,#29191e 7px,#382025 13px);box-shadow:0 15px 40px #0008,inset 0 0 0 3px #21141a,inset 0 0 0 4px #79533b;overflow:hidden}.window{position:relative;height:clamp(220px,35vh,390px);border:5px solid #8b6344;border-radius:15px;overflow:hidden;background:#151127;box-shadow:0 0 0 2px #24151a,0 0 0 3px #b08a56,inset 0 0 20px #000;touch-action:manipulation;cursor:pointer;isolation:isolate}.window canvas,.fallback,.fx{position:absolute;inset:0;width:100%;height:100%;display:block}.window canvas{z-index:1}.fallback{z-index:0}.window::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(110deg,#fff1 0%,transparent 18%,transparent 72%,#ffd59d0b 73%,transparent 83%),radial-gradient(ellipse,transparent 52%,#09091666 100%);box-shadow:inset 0 0 18px #100b1d88}.window-tag{position:absolute;top:10px;left:10px;z-index:4;background:#171320aa;border:1px solid #c6a47755;border-radius:20px;padding:5px 9px;color:#e4cba8;font:9px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none}.window-tag i{display:inline-block;width:6px;height:6px;background:#e7ba77;box-shadow:0 0 8px #f6c272;border-radius:50%;margin-right:5px}.ledge{height:5px;margin:9px 0 0;border-top:1px solid #ba8253;border-bottom:1px solid #1b1218;background:#553629}.lamp{display:none;position:absolute;top:22%;width:45px;height:72px;z-index:2;pointer-events:none}.lamp.left{left:1.7%}.lamp.right{right:1.7%}.lamp .shade{position:absolute;left:2px;top:0;width:41px;height:30px;border-radius:24px 24px 6px 6px;background:linear-gradient(90deg,#6d3d27,#e5ac60 45%,#9b5d31);border:1px solid #e4ae66;box-shadow:0 12px 35px 10px #ff9c3d55}.lamp .stem{position:absolute;top:30px;left:19px;width:7px;height:30px;background:linear-gradient(90deg,#66432c,#d8a15c,#553326);border-radius:0 0 6px 6px}.lamp .base{position:absolute;top:58px;left:10px;width:25px;height:7px;border-radius:50%;background:#b48045}
+.panel{margin:16px auto 0;max-width:760px}.ticket{position:relative;color:#34241e;background:repeating-linear-gradient(0deg,#9d6d3010 0px,#9d6d3010 1px,transparent 1px,transparent 4px),linear-gradient(125deg,#f5dca9,#e2bb7b 54%,#efd098);border-radius:10px;box-shadow:0 9px 28px #0008,0 0 24px #db9b4a20;overflow:hidden;animation:ticketIn .8s cubic-bezier(.2,.8,.2,1) both}.ticket::before{content:'';position:absolute;inset:6px;border:1px solid #8e623c99;border-radius:6px;pointer-events:none}.ticket-body{padding:17px 20px 18px}.ticket-head{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #80552e66;padding-bottom:9px;margin-bottom:10px}.ticket-head .micro{color:#614221;font-size:9px;letter-spacing:.18em}.serial{font:10px ui-monospace,monospace;letter-spacing:.11em;color:#694725}.ticket-name{font-size:clamp(26px,5vw,42px);line-height:1.1;font-weight:400;margin:0 0 10px;letter-spacing:-.035em}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}.field small{display:block;font:9px/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:#6e4a2b}.field strong{font-size:16px;font-weight:400}.stub{border-top:1px dashed #916237;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 20px 14px;position:relative}.stub::before,.stub::after{content:'';position:absolute;top:-7px;width:13px;height:13px;background:#17121b;border-radius:50%}.stub::before{left:-7px}.stub::after{right:-7px}.action{min-height:46px;min-width:126px;border:1px solid #493021;border-radius:7px;background:linear-gradient(#443024,#251c20);color:#ffe4b4;font-size:17px;padding:9px 20px;box-shadow:0 3px 0 #150f15, inset 0 1px 0 #a87d4e}.action:active{transform:translateY(2px);box-shadow:none}.action .arrow{margin-left:9px;color:#e9b972}.stub .field strong{font-size:14px}.caption{text-align:center;color:#9b8795;font:10px/1.5 system-ui,sans-serif;letter-spacing:.08em;margin:14px 0 0}.journey-card{position:relative;text-align:center;padding:18px 12px 6px}.progress{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 11px}.dot{width:7px;height:7px;border-radius:50%;border:1px solid #a88762;background:transparent}.dot.active{background:var(--gold);box-shadow:0 0 10px #e9b675}.dot.past{background:#806345}.journey-card h2{font-size:clamp(30px,7vw,48px);font-weight:400;letter-spacing:-.04em;margin:4px 0 9px}.promise{font-size:clamp(17px,4.3vw,23px);line-height:1.45;color:#e2cfbd;max-width:620px;margin:0 auto 18px;min-height:3em}.line{display:block;animation:fadeUp .7s both}.journey-card .action,.question-card .action{background:linear-gradient(#e6be7d,#bd8c50);color:#2c1a19;border-color:#e0b67a;box-shadow:0 3px 0 #61412e}.photo{position:absolute;z-index:5;right:6%;bottom:7%;width:clamp(57px,15%,110px);padding:5px 5px 14px;background:#f0dfc1;box-shadow:0 4px 12px #0009;transform:rotate(7deg);animation:fadeUp 1s both;pointer-events:none}.photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.photo[hidden]{display:none}.secret{position:absolute;z-index:8;inset:0;display:grid;place-items:center;text-align:center;background:#17101caa;color:#ffe0a4;font-size:clamp(19px,5vw,34px);padding:20px;pointer-events:none;animation:fadeUp .4s both}.secret[hidden]{display:none}
+.question-card{text-align:center;padding:22px 12px}.question-card h2{font-weight:400;font-size:clamp(25px,6vw,45px);line-height:1.18;margin:9px auto 18px;max-width:650px}.stamp-wrap{position:relative;width:110px;height:110px;margin:0 auto 8px}.stamp-wrap svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}.stamp-wrap circle{fill:none;stroke:#e5b574;stroke-width:3;stroke-dasharray:301.6;stroke-dashoffset:301.6}.stamp-wrap button{position:absolute;inset:9px;border-radius:50%;border:1px solid #e3b87d;background:radial-gradient(#57362c,#271c22);color:#ffe0a8;font-size:18px;touch-action:none}.hold{font:11px system-ui,sans-serif;color:var(--muted)}.final-message{font-size:clamp(27px,6vw,49px);font-weight:400;line-height:1.25;text-align:center;margin:22px 0;color:#ffe0a1;animation:fadeUp 1.2s both}.fx{position:fixed;z-index:20;pointer-events:none}.boot{position:fixed;inset:0;background:#000;z-index:50;pointer-events:none;animation:openFilm 1s .15s both}.ticket.glow{animation:glow 1.4s infinite alternate}
+@keyframes openFilm{0%,25%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes ticketIn{from{opacity:0;transform:translateY(22px) rotate(-2deg)}to{opacity:1;transform:none}}@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@keyframes glow{to{box-shadow:0 0 35px #e8ad6488}}
+@media(min-width:700px){.shell{padding:25px 38px 28px}.top{padding-bottom:17px}.heading{padding:25px 0 22px}.carriage{padding:18px 8.5% 16px}.window{height:clamp(260px,38vh,420px);border-width:7px;border-radius:22px}.lamp{display:block}.ticket-body{padding:19px 28px}.fields{grid-template-columns:repeat(3,1fr);gap:9px 22px}.stub{padding:12px 28px 16px}.panel{margin-top:20px}.heading p{font-size:16px}.brand{font-size:20px}.crest{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;scroll-behavior:auto!important}}
+@media(min-width:700px) and (max-height:900px){.shell{padding-top:12px;padding-bottom:10px}.top{padding-bottom:8px}.crest{width:32px;height:32px}.heading{padding:12px 0 11px}.heading h1{font-size:clamp(32px,5vw,54px);margin:4px 0}.heading p{margin:2px 0;font-size:14px}.window{height:clamp(170px,30vh,290px)}.carriage{padding-top:12px;padding-bottom:10px}.panel{margin-top:12px}.ticket-body{padding:12px 24px}.ticket-head{padding-bottom:5px;margin-bottom:6px}.ticket-name{font-size:29px;margin-bottom:5px}.fields{gap:4px 18px}.stub{padding:8px 24px 10px}.caption{margin-top:8px}.journey-card{padding-top:10px}.promise{margin-bottom:9px}}
+html,body{touch-action:none;overflow:hidden;height:100%}
+@media(max-width:699px) and (max-height:740px){.shell{padding:9px 13px 8px}.top{padding-bottom:6px}.crest{width:29px;height:29px}.sound{min-height:36px}.heading{padding:9px 0}.heading h1{font-size:clamp(25px,7vw,42px);margin:4px 0}.heading p{font-size:12px;margin:2px 0}.carriage{padding:8px 7px}.window{height:clamp(115px,26dvh,220px)}.ledge{margin-top:6px}.panel{margin-top:9px}.ticket-body{padding:11px 16px}.ticket-head{padding-bottom:5px;margin-bottom:5px}.ticket-name{font-size:26px;margin-bottom:5px}.fields{gap:4px 12px}.field strong{font-size:14px}.stub{padding:7px 16px 10px}.action{min-height:40px;padding:7px 15px}.caption{margin-top:6px;font-size:9px}.journey-card,.question-card{padding:9px 6px}.promise{margin-bottom:8px;line-height:1.3}.journey-card h2{margin:3px 0 5px}.stamp-wrap{width:88px;height:88px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top"><div class="brand"><span class="crest" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="4" width="16" height="20" rx="5"/><path d="M10 14h12M16 5v9M10 24l-4 5m16-5 4 5M10 27h12"/><circle cx="12" cy="19" r="1"/><circle cx="20" cy="19" r="1"/></svg></span><span id="brand"></span></div><button class="sound" id="sound" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q5 4 0 8M19 5q8 7 0 14"/></svg><span id="soundText"></span></button></header>
+  <section class="heading"><div class="eyebrow" id="journey"></div><h1 id="title"></h1><p id="subtitle"></p></section>
+  <section class="carriage"><div class="lamp left"><i class="shade"></i><i class="stem"></i><i class="base"></i></div><div class="lamp right"><i class="shade"></i><i class="stem"></i><i class="base"></i></div>
+    <div class="window" id="window" role="button" tabindex="0" aria-label="Carriage window">
+      <svg class="fallback" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#15132e"/><stop offset=".65" stop-color="#61405e"/><stop offset="1" stop-color="#bd725d"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h800v360H0z"/><circle cx="615" cy="74" r="32" fill="#ffe2ad"/><path fill="#44344e" d="M0 225l85-60 70 37 90-85 100 87 105-61 90 65 80-38 85 50 95-56v196H0z"/><path fill="#29263e" d="M0 260l110-52 100 34 110-50 90 48 110-36 110 47 95-42 75 34v117H0z"/><path fill="#171b2c" d="M0 295q180-48 390-4t410-18v87H0z"/><path fill="#9b674b" d="M350 254h85v43h-85z"/><path fill="#412936" d="M338 257l54-38 55 38z"/><path fill="#ffd08a" d="M362 263h14v16h-14zm40 0h14v16h-14z"/></svg>
+      <div class="window-tag"><i></i><span id="windowStatus"></span></div><div class="secret" id="secret" hidden></div>
+    </div><div class="ledge"></div>
+  </section>
+  <section class="panel" id="panel" aria-live="polite"></section><p class="caption" id="caption"></p>
+</main>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas><div class="boot"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const [id,val] of Object.entries({brand:CONFIG.brand,title:CONFIG.title,subtitle:CONFIG.subtitle,journey:CONFIG.journey,caption:CONFIG.windowHint,soundText:CONFIG.soundOn,windowStatus:CONFIG.enRoute})) $(id).textContent=val;
+let station=-1, phase='ticket', muted=false, sceneAPI=null, secretCount=0, secretTimer, audioCtx, master, music, voice, rumble, rainGain, musicGain, voiceToken=0, musicRamp=0;
+function field(label,value){return `<div class="field"><small>${esc(label)}</small><strong>${esc(value)}</strong></div>`}
+function ticket(){
+  $('panel').innerHTML=`<div class="ticket"><div class="ticket-body"><div class="ticket-head"><span class="micro">${esc(CONFIG.ticketLabel)}</span><span class="serial">Nº 0002 · ${esc(CONFIG.seat)}</span></div><h2 class="ticket-name">${esc(CONFIG.passenger)} → ${esc(CONFIG.destination)}</h2><div class="fields">${field(CONFIG.passengerLabel,CONFIG.passenger)}${field(CONFIG.destinationLabel,CONFIG.destination)}${field(CONFIG.travelling,CONFIG.companion)}${field(CONFIG.seatLabel,CONFIG.seat)}${field(CONFIG.editionLabel,CONFIG.edition)}${field(CONFIG.departure,CONFIG.meetingDate)}</div></div><div class="stub">${field(CONFIG.editionLabel,CONFIG.edition)}<button class="action" id="board">${esc(CONFIG.board)} <span class="arrow">→</span></button></div></div>`;
+  $('board').onclick=()=>{startAudio();goStation(0)};
+}
+function goStation(i){
+  phase='station';station=i;voiceToken++;if(voice){voice.pause();voice=null} setMusicLevel(muted?0:.55);
+  $('windowStatus').textContent=`${CONFIG.stationLabel} ${i+1} / ${CONFIG.stations.length}`;
+  if(sceneAPI)sceneAPI.setStation(i);bell();setRain(i===2);
+  const s=CONFIG.stations[i];const sentences=s.promise.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g)||[s.promise];
+  $('panel').innerHTML=`<div class="journey-card"><div class="progress">${CONFIG.stations.map((_,n)=>`<i class="dot ${n===i?'active':n<i?'past':''}"></i>`).join('')}</div><div class="eyebrow">${esc(CONFIG.stationLabel)} ${i+1} / ${CONFIG.stations.length}</div><h2>${esc(s.name)}</h2><div class="promise">${sentences.map((l,n)=>`<span class="line" style="animation-delay:${.3+n*.85}s">${esc(l.trim())}</span>`).join('')}</div><button class="action" id="next">${esc(CONFIG.next)} <span class="arrow">→</span></button></div>`;
+  $('next').onclick=()=>i<CONFIG.stations.length-1?goStation(i+1):prepareQuestion();
+  document.querySelectorAll('.photo').forEach(p=>p.remove());
+  const wrap=document.createElement('div');wrap.className='photo';wrap.hidden=true;
+  const img=document.createElement('img');img.alt='';img.onload=()=>wrap.hidden=false;img.onerror=()=>wrap.remove();wrap.append(img);$('window').append(wrap);img.src=CONFIG.media.photos[i]||'';
+}
+async function prepareQuestion(){
+  phase='voice';setRain(false);$('windowStatus').textContent=CONFIG.arrived;
+  document.querySelectorAll('.photo').forEach(p=>p.remove());
+  $('panel').innerHTML=`<div class="ticket glow"><div class="ticket-body"><div class="micro">${esc(CONFIG.ticketLabel)}</div><h2 class="ticket-name">${esc(CONFIG.passenger)} → ${esc(CONFIG.destination)}</h2></div></div>`;
+  const token=++voiceToken;
+  if(CONFIG.media.voice){
+    voice=new Audio(CONFIG.media.voice);voice.volume=muted?0:1;
+    const v=voice;let timeout;
+    const done=new Promise(resolve=>{v.onended=resolve;v.onerror=resolve;timeout=setTimeout(resolve,120000)});
+    setMusicLevel(muted?0:.16);
+    try{await v.play();await done}catch{}finally{clearTimeout(timeout);v.pause();setMusicLevel(muted?0:.55);voice=null}
+  }
+  if(token===voiceToken)showQuestion();
+}
+function showQuestion(){
+  phase='question';$('panel').innerHTML=`<div class="ticket glow"><div class="question-card"><div class="micro" style="color:#654325">${esc(CONFIG.ticketLabel)}</div><h2>${esc(CONFIG.question)}</h2><div class="stamp-wrap"><svg viewBox="0 0 110 110"><circle id="ring" cx="55" cy="55" r="48"/></svg><button id="stamp">${esc(CONFIG.stamp)}</button></div><div class="hold" style="color:#654325">${esc(CONFIG.holdHint)}</div></div></div>`;
+  let start=0,raf=0;const btn=$('stamp'),ring=$('ring');
+  function tick(t){if(!start)return;let p=Math.min(1,(t-start)/3000);ring.style.strokeDashoffset=301.6*(1-p);if(p>=1){start=0;celebrate();return}raf=requestAnimationFrame(tick)}
+  function begin(){if(start||phase!=='question')return;start=performance.now();if(navigator.vibrate)navigator.vibrate(20);raf=requestAnimationFrame(tick)}
+  function stop(){start=0;cancelAnimationFrame(raf);ring.style.strokeDashoffset=301.6}
+  btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);begin()});
+  for(const ev of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(ev,stop);
+  btn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();begin()}});btn.addEventListener('keyup',stop);btn.addEventListener('blur',stop);
+}
+function celebrate(){phase='final';if(navigator.vibrate)navigator.vibrate([80,60,140]);bell();$('panel').innerHTML=`<h2 class="final-message">${esc(CONFIG.finale)}</h2>`;fireworks()}
+function secret(){const now=Date.now();if(now-secretTimer>1200)secretCount=0;secretTimer=now;if(++secretCount>=3){secretCount=0;const el=$('secret');el.textContent=CONFIG.privateJoke;el.hidden=false;clearTimeout(secret.hide);secret.hide=setTimeout(()=>el.hidden=true,3500)}}
+$('window').addEventListener('click',secret);$('window').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();secret()}});
+document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+function startAudio(){
+  if(audioCtx){if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});return}
+  try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=muted?0:1;master.connect(audioCtx.destination);
+    const len=audioCtx.sampleRate*2,buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<len;i++)data[i]=Math.random()*2-1;
+    rumble=audioCtx.createBufferSource();rumble.buffer=buf;rumble.loop=true;const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=85;const g=audioCtx.createGain();g.gain.value=.13;rumble.connect(filter).connect(g).connect(master);rumble.start();
+    const rain=audioCtx.createBufferSource();rain.buffer=buf;rain.loop=true;const rf=audioCtx.createBiquadFilter();rf.type='highpass';rf.frequency.value=900;rainGain=audioCtx.createGain();rainGain.gain.value=0;rain.connect(rf).connect(rainGain).connect(master);rain.start();
+    musicGain=audioCtx.createGain();musicGain.gain.value=0;musicGain.connect(master);
+    let fallbackStarted=false;
+    function fallback(){if(fallbackStarted)return;fallbackStarted=true;startMelody()}
+    if(CONFIG.media.music){music=new Audio(CONFIG.media.music);music.loop=true;music.volume=0;music.onerror=()=>{music=null;fallback()};music.play().then(()=>setMusicLevel(muted?0:.55)).catch(()=>{music=null;fallback()})}else fallback();
+    audioCtx.resume().catch(()=>{});
+  }catch{}
+}
+function setMusicLevel(level){
+  const token=++musicRamp;if(!audioCtx)return;
+  if(musicGain)musicGain.gain.setTargetAtTime(level,audioCtx.currentTime,.45);
+  if(!music)return;const m=music,from=m.volume,t=performance.now();
+  function ramp(now){if(token!==musicRamp)return;const p=Math.min(1,(now-t)/1200);m.volume=from+(level-from)*p;if(p<1)requestAnimationFrame(ramp)}requestAnimationFrame(ramp);
+}
+function startMelody(){
+  if(!audioCtx||!musicGain)return;setMusicLevel(muted?0:.38);
+  const notes=[261.63,329.63,392,523.25,440,392,329.63,293.66];let n=0;
+  function note(){if(!audioCtx||audioCtx.state==='closed')return;const t=audioCtx.currentTime;
+    for(const [mult,vol] of [[1,.085],[2,.025]]){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=notes[n%notes.length]*mult;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+2.3);o.connect(g).connect(musicGain);o.start(t);o.stop(t+2.4)}n++;
+  }note();setInterval(note,1450);
+}
+let rainFade;
+function setRain(on){clearTimeout(rainFade);if(rainGain&&audioCtx){rainGain.gain.setTargetAtTime(on?.18:0,audioCtx.currentTime,.5);if(on)rainFade=setTimeout(()=>{if(rainGain&&audioCtx)rainGain.gain.setTargetAtTime(0,audioCtx.currentTime,1.5)},4500)}}
+function bell(){if(!audioCtx||!master)return;const t=audioCtx.currentTime;for(const [f,v] of [[880,.13],[1320,.05],[1760,.025]]){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.5);o.connect(g).connect(master);o.start(t);o.stop(t+1.6)}}
+$('sound').onclick=()=>{muted=!muted;$('soundText').textContent=muted?CONFIG.soundOff:CONFIG.soundOn;$('sound').setAttribute('aria-pressed',String(!muted));if(audioCtx&&master)master.gain.setTargetAtTime(muted?0:1,audioCtx.currentTime,.08);setMusicLevel(muted?0:phase==='voice'?.16:.55);if(voice)voice.volume=muted?0:1};
+function fireworks(){
+ const c=$('fx'),ctx=c.getContext('2d');let w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;ctx.scale(d,d);let particles=[],lanterns=[],t=performance.now(),last=0;
+ const colors=['#ffc878','#ff9a9d','#e9b7ff','#ffe4a0','#a4d7ff'];
+ function burst(){const x=w*(.15+Math.random()*.7),y=h*(.12+Math.random()*.45),color=colors[Math.floor(Math.random()*colors.length)];for(let k=0;k<55;k++){let a=Math.random()*Math.PI*2,s=1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,color})}}
+ for(let k=0;k<18;k++)lanterns.push({x:Math.random()*w,y:h+Math.random()*h*.7,s:8+Math.random()*8});
+ function frame(now){let elapsed=now-t;ctx.clearRect(0,0,w,h);if(elapsed<5500&&now-last>650){burst();last=now}particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.life-=.012;ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill()}
+ for(const l of lanterns){l.y-=.7;l.x+=Math.sin(now/650+l.s)*.3;ctx.globalAlpha=.85;ctx.fillStyle='#ffb969';ctx.shadowColor='#ff9b40';ctx.shadowBlur=15;ctx.beginPath();ctx.roundRect(l.x,l.y,l.s*.75,l.s,4);ctx.fill();ctx.shadowBlur=0}ctx.globalAlpha=1;if(elapsed<8500)requestAnimationFrame(frame);else ctx.clearRect(0,0,w,h)}requestAnimationFrame(frame)
+}
+ticket();
+</script>
+<script type="module">
+import * as THREE from 'three';
+// All scenery is generated here. The SVG underneath remains visible if WebGL is unavailable.
+try {
+ const host=document.getElementById('window');
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.28;
+ renderer.domElement.setAttribute('aria-hidden','true');host.prepend(renderer.domElement);
+ const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,1,.1,100);
+ scene.background=new THREE.Color(0x251a39);scene.fog=new THREE.FogExp2(0x48304e,.022);
+ let seed=1937;function rand(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+ function mesh(geo,color,opts={}){return new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,roughness:.85,...opts}))}
+ function put(parent,obj,x,y,z){obj.position.set(x,y,z);parent.add(obj);return obj}
+ function box(p,x,y,z,a,b,c,col,opts){return put(p,mesh(new THREE.BoxGeometry(a,b,c),col,opts),x,y,z)}
+ function cone(p,x,y,z,r,h,col,n=7){return put(p,mesh(new THREE.ConeGeometry(r,h,n),col,{flatShading:true}),x,y,z)}
+ function sphere(p,x,y,z,r,col,opts){return put(p,mesh(new THREE.SphereGeometry(r,16,12),col,opts),x,y,z)}
+ function line(p,points,col,opacity=1){const g=new THREE.BufferGeometry().setFromPoints(points);const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:col,transparent:opacity<1,opacity}));p.add(l);return l}
+ function glowTexture(inner,outer){const c=document.createElement('canvas');c.width=c.height=128;const ctx=c.getContext('2d'),g=ctx.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,inner);g.addColorStop(.23,outer);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,128,128);const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;return tx}
+ const halo=glowTexture('rgba(255,224,166,1)','rgba(255,172,100,.5)');
+ function glow(p,x,y,z,size,opacity=1){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:halo,transparent:true,opacity,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(size,size,1);return put(p,s,x,y,z)}
+ // The sky is painted procedurally, with a bright horizon and a deep indigo zenith.
+ const skyCanvas=document.createElement('canvas');skyCanvas.width=16;skyCanvas.height=256;
+ const sk=skyCanvas.getContext('2d'),grad=sk.createLinearGradient(0,0,0,256);grad.addColorStop(0,'#15152e');grad.addColorStop(.38,'#342449');grad.addColorStop(.72,'#80516a');grad.addColorStop(1,'#d18a72');sk.fillStyle=grad;sk.fillRect(0,0,16,256);
+ const skyTex=new THREE.CanvasTexture(skyCanvas);skyTex.colorSpace=THREE.SRGBColorSpace;
+ const sky=new THREE.Mesh(new THREE.PlaneGeometry(120,48),new THREE.MeshBasicMaterial({map:skyTex,fog:false}));put(scene,sky,0,7,-48);
+ const moon=new THREE.Mesh(new THREE.CircleGeometry(1.75,48),new THREE.MeshBasicMaterial({color:0xffdf9c,fog:false}));put(scene,moon,6.2,5.8,-30);glow(scene,6.2,5.8,-30.2,13,.85);
+ const starGeo=new THREE.BufferGeometry(),starPos=[];
+ for(let i=0;i<330;i++)starPos.push((rand()-.5)*65,2+rand()*15,-34-rand()*8);
+ starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));
+ const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffdfb4,size:.075,transparent:true,opacity:.92,fog:false,sizeAttenuation:true}));scene.add(stars);
+ // A few fine constellation lines give the sky a hand-drawn quality.
+ line(scene,[V(-10,6,-32),V(-8.8,7.1,-32),V(-7,6.5,-32),V(-6.1,7.5,-32)],0xe9b8a4,.48);
+ const hemi=new THREE.HemisphereLight(0xffdbbd,0x755c9d,1.5);scene.add(hemi);
+ const sun=new THREE.DirectionalLight(0xffc99f,2.1);put(scene,sun,4,8,-5);
+ const fill=new THREE.DirectionalLight(0x918cff,.8);put(scene,fill,-4,3,6);
+ // Triangulated ridges with an irregular silhouette and gently faceted faces.
+ function ridge(z,base,amp,color,width,depth,phase){
+   const positions=[],indices=[],nx=48,nz=5;
+   for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
+     const x=(i/nx-.5)*width,zz=z-j/nz*depth;
+     const wave=Math.sin(x*.31+phase)*.48+Math.sin(x*.63+phase*1.7)*.24+Math.cos(x*.16-phase)*.28;
+     const y=base+amp*wave+Math.sin(j/nz*Math.PI)*amp*.42+(rand()-.5)*amp*.1;
+     positions.push(x,y,zz);
+   }
+   for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){let a=j*(nx+1)+i,b=a+nx+1;indices.push(a,b,a+1,b,b+1,a+1)}
+   // Close the front of each ridge down to the valley floor.
+   const skirt=positions.length/3;for(let i=0;i<=nx;i++)positions.push(positions[i*3],-3.3,z+.03);
+   for(let i=0;i<nx;i++)indices.push(i,i+1,skirt+i,skirt+i,i+1,skirt+i+1);
+   const g=new THREE.BufferGeometry();g.setIndex(indices);g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.computeVertexNormals();
+   const o=mesh(g,color,{flatShading:true,side:THREE.DoubleSide});scene.add(o);return o;
+ }
+ ridge(-25,.5,3.8,0x62435d,85,7,1.4);
+ ridge(-18,-.5,2.8,0x403450,70,6,3.5);
+ ridge(-11,-1.1,1.5,0x34304a,58,5,5.3);
+ const near=new THREE.Group();scene.add(near);
+ const ground=box(near,0,-2.05,-1,65,1,18,0x25253a);
+ // Trees and trackside plants move at a different speed from the far hills.
+ function pine(p,x,y,z,h,col){box(p,x,y+h*.16,z,.07,h*.32,.07,0x4c3540);cone(p,x,y+h*.50,z,h*.28,h*.62,col);cone(p,x,y+h*.76,z,h*.20,h*.49,col)}
+ const treeMats=[0x26283b,0x302840,0x303047,0x272439];
+ function forest(parent,count,foreground){
+   const entries=[];for(let i=0;i<count;i++)entries.push({x:(rand()-.5)*(foreground?50:60),z:foreground?1+rand()*3:-5-rand()*7,h:foreground?.25+rand()*.7:.45+rand()*1.6,c:foreground?0x211e33:treeMats[i%4]});
+   const dummy=new THREE.Object3D();
+   for(let part=0;part<3;part++){
+     const geo=part===0?new THREE.CylinderGeometry(.035,.045,1,5):new THREE.ConeGeometry(1,1,7);
+     const inst=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:0xffffff,flatShading:true}),count);
+     entries.forEach((e,i)=>{const h=e.h,y=foreground?-1.65:-1.55;dummy.position.set(e.x,y+h*([.16,.50,.76][part]),e.z);dummy.scale.set(...(part===0?[1,h*.32,1]:[h*(part===1?.28:.20),h*(part===1?.62:.49),h*(part===1?.28:.20)]));dummy.updateMatrix();inst.setMatrixAt(i,dummy.matrix);inst.setColorAt(i,new THREE.Color(part===0?0x4c3540:e.c))});parent.add(inst);
+   }
+ }
+ forest(near,90,false);
+ const passing=new THREE.Group();scene.add(passing);
+ forest(passing,70,true);
+ const passingLeft=passing.clone();passingLeft.position.x=-50;scene.add(passingLeft);
+ const passingRight=passing.clone();passingRight.position.x=50;scene.add(passingRight);
+ const sceneGroup=new THREE.Group();scene.add(sceneGroup);
+ const lit={emissive:0xffa440,emissiveIntensity:1.7};
+ function house(p){
+   box(p,0,-.28,0,2.25,1.65,1.35,0xa56a55);
+   const roof=mesh(new THREE.ConeGeometry(1,1,4),0x59364a,{flatShading:true});roof.scale.set(1.95,1.05,1.25);roof.rotation.y=Math.PI/4;put(p,roof,0,.92,0);
+   box(p,.65,1.19,-.2,.22,.65,.25,0x71475a);
+   box(p,0,-.49,.69,.38,1.14,.08,0x573144);
+   for(const x of [-.73,.73]){box(p,x,-.15,.69,.45,.55,.07,0xffc16e,lit);box(p,x,-.15,.74,.035,.55,.025,0x855044);box(p,x,-.15,.74,.45,.035,.025,0x855044);glow(p,x,-.12,.84,1.55,.65)}
+   glow(p,0,-.8,.95,2,.22);pine(p,-1.65,-1.53,-.3,1.65,0x30243a);pine(p,1.7,-1.53,-.35,1.4,0x30243a);
+   box(p,0,-1.34,.3,3.9,.22,2.5,0x453348);
+ }
+ function globe(p){
+   const earth=sphere(p,0,.15,0,1.05,0x3979a1,{emissive:0x123c67,emissiveIntensity:.65,roughness:.4});
+   for(let i=0;i<20;i++){let a=rand()*Math.PI*2,b=(rand()-.5)*2.2;const patch=sphere(p,Math.cos(a)*Math.cos(b)*1.02,.15+Math.sin(b)*1.02,Math.sin(a)*Math.cos(b)*1.02,.17+rand()*.16,0x80b596);patch.scale.set(1,.65,.8)}
+   const ring=put(p,mesh(new THREE.TorusGeometry(1.42,.018,8,64),0xf4c487,lit),0,.15,0);ring.rotation.x=1.05;ring.rotation.y=.35;
+   const tower=new THREE.Group();put(p,tower,-2.05,-.25,0);
+   for(const x of [-.32,.32]){line(tower,[V(x,-1,0),V(x*.42,.05,0),V(0,1.25,0)],0xe7aa75);box(tower,x,-.96,0,.12,.12,.2,0xb77b5c)}
+   for(let n=0;n<4;n++)box(tower,0,-.72+n*.39,0,.56-n*.13,.055,.13,0xd5a076,lit);
+   const arch=put(p,mesh(new THREE.TorusGeometry(.47,.13,8,28,Math.PI),0xbd8571),2.02,-.48,0);
+   for(const x of [1.55,2.49])box(p,x,-.79,0,.23,.62,.35,0xb67a68);
+   box(p,2.02,.02,0,1.2,.12,.4,0xd5a076);
+   glow(p,0,.1,-.7,5,.45);earth.rotation.z=.2;
+ }
+ function rainbow(p){const colors=[0xe77c87,0xe6a45e,0xe5cf77,0x75b9a0,0x7fa7d0,0xa687c8];
+   colors.forEach((c,i)=>{const arc=mesh(new THREE.TorusGeometry(1.65-i*.09,.055,8,64,Math.PI),c,{emissive:c,emissiveIntensity:.25});put(p,arc,0,-1.15,-.6)});
+   for(const x of [-1.55,1.55]){sphere(p,x,-1.1,-.55,.38,0xaa8198);sphere(p,x+.35,-1.1,-.55,.25,0xaa8198)}
+ }
+ function bench(p){
+   for(let i=0;i<3;i++)box(p,0,-.66+i*.18,-.35,2.3,.11,.14,0x825346);
+   box(p,0,-.94,0,2.3,.13,.7,0x825346);for(const x of [-.88,.88])box(p,x,-1.23,0,.12,.56,.5,0x483242);
+   for(const x of [-.43,.43]){sphere(p,x,-.1,.05,.21,0xd4b7a3);const body=mesh(new THREE.CapsuleGeometry(.22,.42,5,10),x<0?0x655573:0x775461);put(p,body,x,-.56,.05);box(p,x,-.93,.37,.32,.15,.54,0x4c3a52)}
+   for(const x of [-1.8,1.8])box(p,x,-.02,-.6,.055,2.9,.055,0x745340);
+   const pts=[];for(let i=0;i<=24;i++){let x=-1.8+i*3.6/24,y=1.4-Math.sin(i/24*Math.PI)*.48;pts.push(V(x,y,-.6));if(i%3===0){sphere(p,x,y-.07,-.6,.065,0xffcf80,lit);glow(p,x,y-.07,-.6,.48,.5)}}line(p,pts,0xb88b62);
+ }
+ function home(p){house(p);for(let i=0;i<6;i++){const x=(i-2.5)*.44;box(p,x,-1.23,1.25,.32,.05,.45,0x76554f)}glow(p,0,-.2,.8,3.2,.42)}
+ let rainPoints=null,rainMaterial=null,rainAge=0,current=-1,transition=1,travel=0,stationAge=0;
+ function buildStation(i){
+   sceneGroup.clear();rainPoints=null;rainMaterial=null;rainAge=0;
+   if(i===0||i===-1)house(sceneGroup);else if(i===1)globe(sceneGroup);else if(i===2){
+     rainbow(sceneGroup);const g=new THREE.BufferGeometry(),a=[];for(let n=0;n<260;n++)a.push((rand()-.5)*5,-1.5+rand()*4,(rand()-.5)*2);g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));rainMaterial=new THREE.PointsMaterial({color:0xa6c8e7,size:.038,transparent:true,opacity:.8});rainPoints=new THREE.Points(g,rainMaterial);sceneGroup.add(rainPoints);
+   }else if(i===3)bench(sceneGroup);else home(sceneGroup);
+ }
+ buildStation(-1);
+ // Keep the miniature framed on narrow portrait screens.
+ function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ new ResizeObserver(resize).observe(host);resize();
+ window.sceneAPI={setStation(i){current=i;transition=0;stationAge=0;buildStation(i)}};
+ // The main script uses a lexical binding, so expose the same API through it.
+ sceneAPI=window.sceneAPI;
+ const clock=new THREE.Clock();let elapsed=0;
+ function render(){
+   requestAnimationFrame(render);const dt=Math.min(clock.getDelta(),.05);elapsed+=dt;
+   stationAge+=dt;const speed=current===4?Math.max(0,1-stationAge/4):1;travel+=dt*speed;
+   passing.position.x=(travel*.85)%50;
+   passingLeft.position.x=passing.position.x-50;passingRight.position.x=passing.position.x+50;
+   near.position.x=Math.sin(travel*.1)*.24;
+   transition=Math.min(1,transition+dt*1.6);sceneGroup.scale.setScalar(1.14*(.86+.14*(1-Math.pow(1-transition,3))));
+   if(current===1&&sceneGroup.children.length)sceneGroup.rotation.y=Math.sin(elapsed*.5)*.12;else sceneGroup.rotation.y=0;
+   if(rainPoints){rainAge+=dt;const pos=rainPoints.geometry.attributes.position;for(let j=0;j<pos.count;j++){let y=pos.getY(j)-dt*4;if(y< -1.5)y=2.6;pos.setY(j,y)}pos.needsUpdate=true;rainMaterial.opacity=.85*Math.max(0,1-rainAge/7);rainPoints.visible=rainAge<7;
+     // Reveal the rainbow as the shower passes.
+     for(const child of sceneGroup.children){if(child!==rainPoints&&child.material&&child.material.isMeshStandardMaterial){child.material.transparent=true;child.material.opacity=Math.min(1,rainAge/4)}}
+   }
+   const aspect=camera.aspect,dist=aspect<1.7?Math.max(8.7,11.8/aspect):8.7;
+   camera.position.set(Math.sin(elapsed*1.15)*.055,1.55+Math.sin(elapsed*1.7)*.045,dist);
+   camera.lookAt(0,.45,-1.2);stars.material.opacity=.85+Math.sin(elapsed*.8)*.1;
+   renderer.render(scene,camera);
+ }
+ render();
+} catch(error) {console.warn('3D scenery unavailable; using the illustrated window.',error)}
+</script>
+</body>
+</html>
